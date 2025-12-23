@@ -2,7 +2,7 @@
 
 Минимальный, но полностью рабочий бэкенд для приложения личного учёта финансов.
 
-## 🚀 Технологии
+## Технологии
 
 - **Python 3.14**
 - **FastAPI** - современный веб-фреймворк
@@ -12,7 +12,7 @@
 - **uv** - менеджер зависимостей
 - **Docker & Docker Compose** - контейнеризация
 
-## 📁 Структура проекта
+## Структура проекта
 
 ```
 .
@@ -55,7 +55,7 @@
 └── alembic.ini                   # Конфигурация Alembic
 ```
 
-## 🔧 Установка и запуск
+## Установка и запуск
 
 ### Предварительные требования
 
@@ -114,14 +114,14 @@ uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
-## 📚 API Документация
+## API Документация
 
 После запуска приложения документация доступна по адресам:
 
 - **Swagger UI**: http://localhost:8001/docs
 - **ReDoc**: http://localhost:8001/redoc
 
-## 🔐 Аутентификация
+## Аутентификация
 
 API использует JWT токены для аутентификации.
 
@@ -169,7 +169,7 @@ Content-Type: application/json
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-## 📊 Основные эндпоинты
+## Основные эндпоинты
 
 ### Категории
 
@@ -201,16 +201,16 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 }
 ```
 
-## 🛡️ Безопасность
+## Безопасность
 
-- ✅ JWT аутентификация
-- ✅ Хеширование паролей через bcrypt
-- ✅ Изоляция данных по user_id (никаких межпользовательских утечек)
-- ✅ Валидация данных через Pydantic
-- ✅ SQL injection защита через SQLAlchemy ORM
-- ✅ CORS настройки (настройте для production!)
+- JWT аутентификация
+- Хеширование паролей через bcrypt
+- Изоляция данных по user_id (никаких межпользовательских утечек)
+- Валидация данных через Pydantic
+- SQL injection защита через SQLAlchemy ORM
+- CORS настройки (настройте для production!)
 
-## 🗄️ База данных
+## База данных
 
 ### Модели
 
@@ -256,7 +256,7 @@ uv run alembic upgrade head
 uv run alembic downgrade -1
 ```
 
-## 🧪 Тестирование
+## Тестирование
 
 ```bash
 # Установить dev зависимости
@@ -266,7 +266,7 @@ uv sync --group dev
 uv run pytest
 ```
 
-## 📝 Переменные окружения
+## Переменные окружения
 
 | Переменная | Описание | По умолчанию |
 |-----------|----------|--------------|
@@ -277,7 +277,7 @@ uv run pytest
 | `APP_NAME` | Название приложения | Expense Tracker API |
 | `DEBUG` | Режим отладки | False |
 
-## 🐛 Отладка
+## Отладка
 
 Посмотреть логи Docker:
 
@@ -296,8 +296,4 @@ docker exec -it expense_tracker_app /bin/bash
 ```bash
 docker exec -it expense_tracker_db psql -U expense_user -d expense_tracker
 ```
-
-## 📄 Лицензия
-
-MIT
 

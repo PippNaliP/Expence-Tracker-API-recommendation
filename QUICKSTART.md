@@ -1,20 +1,12 @@
-# 🚀 Быстрый старт Expense Tracker API
+# Быстрый старт Expense Tracker API
 
-## ✅ Проект успешно запущен!
-
-### 📊 Статус системы
-- ✅ PostgreSQL: запущен на порту 5433
-- ✅ FastAPI приложение: запущено на порту 8001
-- ✅ Миграции: применены автоматически
-- ✅ Категории по умолчанию: создаются при регистрации
-
-### 🔗 Полезные ссылки
+### Полезные ссылки
 - **API**: http://localhost:8001
 - **Swagger документация**: http://localhost:8001/docs
 - **ReDoc**: http://localhost:8001/redoc
 - **Health check**: http://localhost:8001/health
 
-### 🎯 Быстрый тест
+### Быстрый тест
 
 #### 1. Регистрация пользователя
 ```bash
@@ -83,7 +75,7 @@ curl -X GET http://localhost:8001/api/v1/statistics/summary \
 }
 ```
 
-### 🎛️ Управление контейнерами
+### Управление контейнерами
 
 ```bash
 # Остановить все контейнеры
@@ -102,7 +94,7 @@ docker logs expense_tracker_app -f
 docker-compose ps
 ```
 
-### 🗄️ Работа с базой данных
+### Работа с базой данных
 
 ```bash
 # Подключиться к PostgreSQL
@@ -115,7 +107,7 @@ docker exec -it expense_tracker_db psql -U expense_user -d expense_tracker
 \q
 ```
 
-### 📦 Локальная разработка (без Docker)
+### Локальная разработка (без Docker)
 
 1. Установите зависимости:
 ```bash
@@ -142,7 +134,7 @@ uv run alembic upgrade head
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-### 🔐 Безопасность
+### Безопасность
 
 - JWT токены действительны 30 минут (настраивается в `.env`)
 - Пароли хешируются с использованием bcrypt
@@ -150,7 +142,7 @@ uv run uvicorn app.main:app --reload --port 8000
 - Нельзя удалить/изменить категории по умолчанию
 - CORS настроен для всех источников (измените в production!)
 
-### 📚 Структура эндпоинтов
+### Структура эндпоинтов
 
 #### Аутентификация (`/api/v1/auth`)
 - `POST /register` - Регистрация
@@ -174,7 +166,7 @@ uv run uvicorn app.main:app --reload --port 8000
 #### Статистика (`/api/v1/statistics`)
 - `GET /summary` - Сводка по финансам
 
-### 🐛 Отладка
+### Отладка
 
 Если что-то не работает:
 
@@ -199,21 +191,21 @@ docker-compose down
 docker-compose up -d --build
 ```
 
-### 🎨 Особенности реализации
+### Особенности реализации
 
-- ✅ Python 3.14
-- ✅ FastAPI + uvicorn
-- ✅ SQLAlchemy 2.0 (async режим)
-- ✅ Alembic миграции (применяются автоматически)
-- ✅ PostgreSQL 16
-- ✅ JWT аутентификация
-- ✅ bcrypt хеширование паролей
-- ✅ uv менеджер зависимостей
-- ✅ Docker + Docker Compose
-- ✅ Изоляция данных по пользователям
-- ✅ Автоматическое создание категорий
+- Python 3.14
+- FastAPI + uvicorn
+- SQLAlchemy 2.0 (async режим)
+- Alembic миграции (применяются автоматически)
+- PostgreSQL 16
+- JWT аутентификация
+- bcrypt хеширование паролей
+- uv менеджер зависимостей
+- Docker + Docker Compose
+- Изоляция данных по пользователям
+- Автоматическое создание категорий
 
-### 📝 TODO для production
+### TODO для production
 
 - [ ] Изменить SECRET_KEY в `.env`
 - [ ] Настроить CORS для конкретных доменов
@@ -223,8 +215,4 @@ docker-compose up -d --build
 - [ ] Добавить мониторинг (Prometheus, Grafana)
 - [ ] Добавить тесты (pytest)
 - [ ] Настроить CI/CD
-
----
-
-**Готово! Приложение полностью функционально и готово к использованию! 🎉**
 
