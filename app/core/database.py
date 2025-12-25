@@ -1,8 +1,14 @@
 from typing import AsyncGenerator
+
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase
 
 from app.core.config import settings
+
+
+# Base class for all models
+class Base(DeclarativeBase):
+    pass
 
 
 # Create async engine
@@ -11,6 +17,7 @@ engine = create_async_engine(
     echo=settings.DEBUG,
     future=True,
 )
+
 
 # Create async session factory
 AsyncSessionLocal = async_sessionmaker(
@@ -22,12 +29,11 @@ AsyncSessionLocal = async_sessionmaker(
 )
 
 
-# Base class for all models
-class Base(DeclarativeBase):
-    pass
+async def get_session() -> AsyncSession:
+    async with AsyncSessionLocal() as session:
+        yield session
 
 
-# Dependency for getting database session
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     async with AsyncSessionLocal() as session:
         try:
@@ -38,4 +44,3 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             raise
         finally:
             await session.close()
-
